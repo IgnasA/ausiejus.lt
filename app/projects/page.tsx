@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 export const metadata: Metadata = {
   title: 'Projects — Ignas Ausiejus',
   description:
-    'Selected work by Ignas Ausiejus: personal builds (Statement X-Ray, Trailhead, Buvau, Reels & Shorts Blocker, Cockpit, Snapback) and design-system and fintech work at Equals, Railsr, Rocket Software and Zenitech.',
+    'Selected work by Ignas Ausiejus: personal builds (Statement X-Ray, Trailhead, Buvau, Gija, Reels & Shorts Blocker, Cockpit, Snapback) and design-system and fintech work at Equals, Railsr, Rocket Software and Zenitech.',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Projects — Ignas Ausiejus',
@@ -85,6 +85,23 @@ const builds: Build[] = [
       </>
     ),
     stack: 'TypeScript · Vite · Canvas · a Natural Earth + d3-geo generator',
+  },
+  {
+    name: 'Gija',
+    source: 'https://github.com/IgnasA/gija',
+    live: false,
+    status: 'Open source',
+    body: (
+      <>
+        A design system for a second-hand fashion marketplace, built for AI
+        agents as much as people &mdash; and for measuring whether they use it
+        well. An MCP server serves docs generated from the component types and
+        checks agents&rsquo; code; an eval harness scores the screens they
+        build: 0% passing with no docs, 95&ndash;100% with them. Measured
+        results are in the README.
+      </>
+    ),
+    stack: 'TypeScript · React · DTCG design tokens · MCP · Claude API evals · Playwright',
   },
   {
     name: 'Reels & Shorts Blocker',
