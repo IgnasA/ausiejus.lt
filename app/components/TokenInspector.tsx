@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@gija/ui';
 
 /* A small design-system inspector: toggled from the footer, it annotates
-   whatever the pointer is over with the tokens styling it, read live from
+   whatever the pointer is over with the Gija tokens styling it, read live from
    getComputedStyle — so a re-brand shows the values interpolating inside
    the tooltip. Elements opt in via data-tokens="--a --b"; anchors always
-   report --accent. */
+   report the link color. */
 
 type Tip = { x: number; y: number; lines: string[] };
 
@@ -40,7 +41,7 @@ export default function TokenInspector() {
       }
 
       const tokens = (host.getAttribute('data-tokens') ?? '').split(/\s+/);
-      if (target?.closest('a')) tokens.unshift('--accent');
+      if (target?.closest('a')) tokens.unshift('--gija-color-text-brand');
       const style = getComputedStyle(host);
       const lines = [...new Set(tokens)].map(
         (t) => `${t}: ${style.getPropertyValue(t).trim()}`
@@ -66,20 +67,19 @@ export default function TokenInspector() {
   return (
     <>
       <span className="jsonly">
-        <button
-          type="button"
-          className="inspect-toggle"
+        <Button
+          variant="inline"
           aria-pressed={on}
           onClick={() => setOn((v) => !v)}
         >
           {on ? 'done inspecting (esc)' : '{ } inspect tokens'}
-        </button>
+        </Button>
       </span>
       {tip && tip.lines.length > 0 && (
         <div
           className="token-tip"
           style={{
-            left: Math.min(tip.x + 16, innerWidth - 240),
+            left: Math.min(tip.x + 16, Math.max(0, innerWidth - 340)),
             top: Math.min(tip.y + 18, innerHeight - 24 * tip.lines.length - 20),
           }}
         >

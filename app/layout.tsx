@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Newsreader } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import ContourField from './components/ContourField';
+import '@gija/ui/styles.css';
 import './globals.css';
 
 /* Static instances, not the variable font: roman 400/500 plus a single
@@ -12,6 +13,7 @@ const newsreader = Newsreader({
   weight: ['400', '500'],
   style: 'normal',
   display: 'swap',
+  variable: '--font-roman',
 });
 
 const newsreaderItalic = Newsreader({
@@ -86,7 +88,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${newsreader.className} ${newsreaderItalic.variable}`}>
+      <body className={`${newsreader.variable} ${newsreaderItalic.variable}`}>
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js')",
