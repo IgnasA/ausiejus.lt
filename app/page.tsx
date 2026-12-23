@@ -2,8 +2,26 @@ import Link from 'next/link';
 import Footer from './components/Footer';
 import Rebrand from './components/Rebrand';
 
-/* The landing page is abstract on purpose: one centered screen — name,
-   positioning, the moment, the field — and a single door to the work. */
+/* The landing page stays one centered screen — name, positioning, the
+   moment, the field — but the skim gets three proofs before the door. */
+
+const highlights = [
+  {
+    href: '/projects#work',
+    name: 'Equals',
+    line: 'components across two design systems, shipped white-label',
+  },
+  {
+    href: '/projects#skipday',
+    name: 'Skipday',
+    line: 'a monday.com app that keeps deadlines on working days',
+  },
+  {
+    href: '/projects#gija',
+    name: 'Gija',
+    line: 'a design system built, and measured, for AI agents',
+  },
+];
 
 export default function Home() {
   return (
@@ -18,8 +36,15 @@ export default function Home() {
       </header>
 
       <nav className="work-link" aria-label="Projects">
-        <Link href="/projects">
-          Projects<span aria-hidden="true"> →</span>
+        <ul className="highlights" data-tokens="--muted">
+          {highlights.map((h) => (
+            <li key={h.name}>
+              <Link href={h.href}>{h.name}</Link> &mdash; {h.line}
+            </li>
+          ))}
+        </ul>
+        <Link className="door" href="/projects">
+          All projects<span aria-hidden="true"> →</span>
         </Link>
       </nav>
 

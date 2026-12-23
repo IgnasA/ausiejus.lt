@@ -5,12 +5,12 @@ import Footer from '../components/Footer';
 export const metadata: Metadata = {
   title: 'Projects — Ignas Ausiejus',
   description:
-    'Selected work by Ignas Ausiejus: personal builds (Statement X-Ray, Trailhead, Buvau, Gija, Reels & Shorts Blocker, Cockpit, Snapback) and design-system and fintech work at Equals, Railsr, Rocket Software and Zenitech.',
+    'Selected work by Ignas Ausiejus: design-system and fintech work at Equals, Railsr, Rocket Software and Zenitech, and personal builds (Skipday, Gija, Trailhead, Statement X-Ray, Buvau, Reels & Shorts Blocker, Snapback, Cockpit).',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Projects — Ignas Ausiejus',
     description:
-      'Selected personal builds and employed work: design systems, white-label fintech, and small tools.',
+      'Selected work and personal builds: design systems, white-label fintech, and small tools.',
     url: '/projects',
     siteName: 'Ignas Ausiejus',
     type: 'website',
@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   },
 };
 
+type Shot = { src: string; width: number; height: number; alt: string };
+
 type Build = {
+  /** Anchor the home page links to. */
+  id?: string;
   name: string;
   site?: string;
   source?: string;
@@ -26,6 +30,7 @@ type Build = {
   live: boolean;
   status: string;
   body: React.ReactNode;
+  shot?: Shot;
   stack: string;
 };
 
@@ -37,6 +42,68 @@ type Role = {
 };
 
 const builds: Build[] = [
+  {
+    id: 'skipday',
+    name: 'Skipday',
+    site: 'https://skipday.ausiejus.lt',
+    live: true,
+    status: 'Live · in marketplace review',
+    body: (
+      <>
+        monday.com lets deadlines land on Saturdays and public holidays.
+        Skipday moves them to working days, automatically or in one click for
+        the whole board, with holidays for over 100 countries and each
+        team&rsquo;s own days off. Ask for a change in plain words and Claude
+        picks the dates to move; nothing is written until you apply it.
+      </>
+    ),
+    shot: {
+      src: '/shots/skipday.webp',
+      width: 976,
+      height: 310,
+      alt: 'Skipday\u2019s board view: two dates that fall on a weekend, where each would move, and a Fix all button.',
+    },
+    stack: 'TypeScript · React · Node.js · monday code · Claude API',
+  },
+  {
+    id: 'gija',
+    name: 'Gija',
+    source: 'https://github.com/IgnasA/gija',
+    live: false,
+    status: 'Open source',
+    body: (
+      <>
+        A design system for a second-hand fashion marketplace, built for AI
+        agents as much as people &mdash; and for measuring whether they use it
+        well. An MCP server serves docs generated from the component types and
+        checks agents&rsquo; code; an eval harness scores the screens they
+        build: 0% passing with no docs, 95&ndash;100% with them. Measured
+        results are in the README.
+      </>
+    ),
+    shot: {
+      src: '/shots/gija.webp',
+      width: 1280,
+      height: 668,
+      alt: 'A marketplace browse page built with Gija: a row of listing cards with prices, sizes and a Reserved badge.',
+    },
+    stack: 'TypeScript · React · DTCG design tokens · MCP · Claude API evals · Playwright',
+  },
+  {
+    name: 'Trailhead',
+    site: 'https://trailhead.ausiejus.lt',
+    source: 'https://github.com/IgnasA/trailhead',
+    live: true,
+    status: 'Live',
+    body: (
+      <>
+        My flight history, rebuilt from my inbox. I built the whole thing: a
+        Gmail extraction pipeline, a map of every route flown, and a
+        scroll-told reveal of the years in the air.
+      </>
+    ),
+    stack: 'TypeScript · Next.js · MapLibre GL · Postgres · Gmail + Claude extraction',
+  },
   {
     name: 'Statement X-Ray',
     site: 'https://xray.ausiejus.lt',
@@ -56,21 +123,6 @@ const builds: Build[] = [
       'HTML · CSS · JavaScript, one file · client-side CSV parsing · Gumroad license API · GitHub Pages',
   },
   {
-    name: 'Trailhead',
-    site: 'https://trailhead.ausiejus.lt',
-    source: 'https://github.com/IgnasA/trailhead',
-    live: true,
-    status: 'Live',
-    body: (
-      <>
-        My flight history, rebuilt from my inbox. I built the whole thing: a
-        Gmail extraction pipeline, a map of every route flown, and a
-        scroll-told reveal of the years in the air.
-      </>
-    ),
-    stack: 'TypeScript · Next.js · MapLibre GL · Postgres · Gmail + Claude extraction',
-  },
-  {
     name: 'Buvau',
     site: 'https://buvau.ausiejus.lt',
     source: 'https://github.com/IgnasA/buvau',
@@ -85,23 +137,6 @@ const builds: Build[] = [
       </>
     ),
     stack: 'TypeScript · Vite · Canvas · a Natural Earth + d3-geo generator',
-  },
-  {
-    name: 'Gija',
-    source: 'https://github.com/IgnasA/gija',
-    live: false,
-    status: 'Open source',
-    body: (
-      <>
-        A design system for a second-hand fashion marketplace, built for AI
-        agents as much as people &mdash; and for measuring whether they use it
-        well. An MCP server serves docs generated from the component types and
-        checks agents&rsquo; code; an eval harness scores the screens they
-        build: 0% passing with no docs, 95&ndash;100% with them. Measured
-        results are in the README.
-      </>
-    ),
-    stack: 'TypeScript · React · DTCG design tokens · MCP · Claude API evals · Playwright',
   },
   {
     name: 'Reels & Shorts Blocker',
@@ -119,6 +154,20 @@ const builds: Build[] = [
     stack: 'JavaScript · Chrome Manifest V3 · content scripts · MutationObserver · chrome.storage',
   },
   {
+    name: 'Snapback',
+    live: false,
+    status: 'In progress',
+    body: (
+      <>
+        Webflow&rsquo;s CMS has no undo: one bad edit and client content is
+        gone. I&rsquo;m building a marketplace app for agencies that snapshots
+        Collections, diffs them word by word, and restores in place &mdash;
+        read-only by default, with write access as a separate, explicit grant.
+      </>
+    ),
+    stack: 'TypeScript · Next.js · Postgres · Webflow Data API · Stripe',
+  },
+  {
     name: 'Cockpit',
     live: false,
     status: 'In progress · source opens at launch',
@@ -131,21 +180,6 @@ const builds: Build[] = [
       </>
     ),
     stack: 'TypeScript · Next.js · Python · Freqtrade · Fly Machines API',
-  },
-  {
-    name: 'Snapback',
-    site: 'https://snapback.ausiejus.lt',
-    live: false,
-    status: 'In progress',
-    body: (
-      <>
-        Webflow&rsquo;s CMS has no undo: one bad edit and client content is
-        gone. I&rsquo;m building a marketplace app for agencies that snapshots
-        Collections, diffs them word by word, and restores in place &mdash;
-        read-only by default, with write access as a separate, explicit grant.
-      </>
-    ),
-    stack: 'TypeScript · Next.js · Postgres · Webflow Data API · Stripe',
   },
 ];
 
@@ -206,10 +240,28 @@ export default function Projects() {
       <header className="page-head">
         <h1 data-tokens="--size-display">Projects</h1>
         <p className="lede" data-tokens="--muted">
-          Things I design, build and run myself, and the product work I&rsquo;ve
-          shipped for fintech and enterprise teams.
+          The product work I&rsquo;ve shipped for fintech and enterprise teams,
+          and things I design, build and run myself.
         </p>
       </header>
+
+      <section aria-labelledby="work">
+        <h2 id="work" className="label" data-tokens="--muted --size-label">
+          Work
+        </h2>
+        <ol className="exhibits">
+          {roles.map((r) => (
+            <li key={r.title}>
+              <h3>
+                <span className="exhibit-title">{r.title}</span>
+              </h3>
+              <p className="status">{r.years}</p>
+              <p data-tokens="--muted">{r.body}</p>
+              <p className="stack">{r.stack}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section aria-labelledby="builds">
         <h2 id="builds" className="label" data-tokens="--muted --size-label">
@@ -217,7 +269,7 @@ export default function Projects() {
         </h2>
         <ol className="exhibits">
           {builds.map((b) => (
-            <li key={b.name}>
+            <li key={b.name} id={b.id}>
               <h3>
                 {b.site ? (
                   <a href={b.site} className="exhibit-title">
@@ -232,6 +284,17 @@ export default function Projects() {
                 {b.status}
               </p>
               <p data-tokens="--muted">{b.body}</p>
+              {b.shot && (
+                <img
+                  className="shot"
+                  src={b.shot.src}
+                  width={b.shot.width}
+                  height={b.shot.height}
+                  alt={b.shot.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               {(b.site || b.source) && (
                 <p className="links">
                   {b.site && (
@@ -247,24 +310,6 @@ export default function Projects() {
                 </p>
               )}
               <p className="stack">{b.stack}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="work">
-        <h2 id="work" className="label" data-tokens="--muted --size-label">
-          Work
-        </h2>
-        <ol className="exhibits">
-          {roles.map((r) => (
-            <li key={r.title}>
-              <h3>
-                <span className="exhibit-title">{r.title}</span>
-              </h3>
-              <p className="status">{r.years}</p>
-              <p data-tokens="--muted">{r.body}</p>
-              <p className="stack">{r.stack}</p>
             </li>
           ))}
         </ol>
