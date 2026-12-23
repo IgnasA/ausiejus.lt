@@ -66,10 +66,10 @@ const builds: Build[] = [
         &mdash; and for measuring whether they use it well. Its 23 themeable
         React components cover forms, navigation, data and feedback. An MCP
         server serves docs generated from the component types and checks
-        agents&rsquo; code; an eval harness scores the screens they build. On a
-        marketplace test brief, 0% passed with no docs and 95&ndash;100% with
-        them, measured before the latest components. The results are in the
-        README, and this site is built with it.
+        agents&rsquo; code; an eval harness scores the screens they build. In
+        the first run, agents without the docs passed 0% of the time. In the
+        latest, with them, all 72 samples passed, from invoice lists to
+        checkout. The results are in the README, and this site is built with it.
       </>
     ),
     shot: {
