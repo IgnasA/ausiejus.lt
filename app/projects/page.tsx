@@ -62,19 +62,21 @@ const builds: Build[] = [
     status: ['Open source'],
     body: (
       <>
-        A design system for a second-hand fashion marketplace, built for AI
-        agents as much as people &mdash; and for measuring whether they use it
-        well. An MCP server serves docs generated from the component types and
-        checks agents&rsquo; code; an eval harness scores the screens they
-        build: 0% passing with no docs, 95&ndash;100% with them. Measured
-        results are in the README, and this site is built with it.
+        A general-purpose design system, built for AI agents as much as people
+        &mdash; and for measuring whether they use it well. Its 23 themeable
+        React components cover forms, navigation, data and feedback. An MCP
+        server serves docs generated from the component types and checks
+        agents&rsquo; code; an eval harness scores the screens they build. On a
+        marketplace test brief, 0% passed with no docs and 95&ndash;100% with
+        them, measured before the latest components. The results are in the
+        README, and this site is built with it.
       </>
     ),
     shot: {
       src: '/shots/gija.webp',
       width: 1280,
       height: 668,
-      alt: 'A marketplace browse page built with Gija: a row of listing cards with prices, sizes and a Reserved badge.',
+      alt: 'A workspace settings screen built with Gija: a members table in tabs, a switch, a dropdown, radio buttons, a success message and a progress bar.',
     },
     stack: 'TypeScript · React · DTCG design tokens · MCP · Claude API evals · Playwright',
   },
