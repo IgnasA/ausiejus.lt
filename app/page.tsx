@@ -30,7 +30,7 @@ const doors = [
       {
         href: '/projects#gija',
         name: 'Gija',
-        line: 'a design system for AI agents, and what this site is built with',
+        line: 'a design system for people and AI agents; this site runs on it',
       },
     ],
   },
