@@ -39,8 +39,8 @@ function LocalTime() {
      time appears with zero layout shift; stays hidden without JS. */
   return (
     <span className="clock" style={{ visibility: time ? 'visible' : 'hidden' }}>
-      {' · '}
-      {time || '00:00'} local
+      {' '}
+      {time || '00:00'}
     </span>
   );
 }
@@ -99,7 +99,8 @@ export default function Rebrand() {
   return (
     <>
       <p className="meta" data-tokens="--muted">
-        Vilnius · currently at Equals
+        Vilnius
+        <LocalTime /> · currently at Equals
         <span className="rebrand">
           {' · '}
           <button type="button" onClick={cycle}>
@@ -116,7 +117,6 @@ export default function Rebrand() {
             />
           </label>
         </span>
-        <LocalTime />
       </p>
       <p className="token-readout" aria-live="polite">
         {readout}

@@ -52,3 +52,11 @@ Side effect for [Provision the pipeline](008-provision-the-pipeline.md):
 the DNS checklist should note that **trailhead.ausiejus.lt** will need its
 own record when Trailhead's deploy exists (Trailhead's hosting itself is
 that project's concern, not this map's).
+
+## Revisited 2026-12-23
+
+"No screenshots" was right for three exhibits, two of them unshowable. The
+list has grown since, so Skipday and Gija now carry one screenshot each;
+everything else stays text-only. The home page names three pieces of work
+above the link to the projects page, where Work now comes before personal
+builds.

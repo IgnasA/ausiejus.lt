@@ -116,8 +116,8 @@ main {
   z-index: 1;
 }
 
-/* The landing page: one centered screen over the field, no scroll — the
-   abstraction is the point. The work lives behind one door. */
+/* The landing page: one centered screen over the field, with three pieces
+   of work named above the door to the rest. */
 main.home {
   min-height: 100svh;
   display: flex;
@@ -131,7 +131,17 @@ main.home {
   margin-top: min(9vh, 72px);
 }
 
-.work-link a {
+.highlights {
+  padding: 0;
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.highlights li + li {
+  margin-top: 6px;
+}
+
+.work-link .door {
   font-family: var(--font-italic), Georgia, serif;
   font-style: italic;
   font-size: var(--size-label);
@@ -500,33 +510,25 @@ a.exhibit-title:focus-visible .arrow {
   }
 }
 
-/* Per-exhibit stack line: always shown (a skimmer wants the stack), set
-   quieter than the prose and brought up to full strength on hover/focus. */
+/* Screenshots, for the exhibits a sentence can't show. */
+.shot {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-top: 18px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 6px;
+}
+
+/* Per-exhibit stack line: small mono, but at full contrast — a skimmer
+   wants the stack, and fading it dropped it below AA. */
 .exhibits .stack {
   max-width: none;
   font-family: ui-monospace, Menlo, monospace;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
   margin-top: 12px;
-}
-
-@media (hover: hover) {
-  .exhibits .stack {
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
-  }
-
-  .exhibits li:hover .stack,
-  .exhibits li:focus-within .stack {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .exhibits .stack {
-    transition: none;
-  }
 }
 
 a {
