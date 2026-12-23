@@ -5,8 +5,12 @@
 ## Stack
 
 - Next.js (static export) + TypeScript
-- Vanilla CSS with `@property`-typed design tokens — no CSS framework, on
-  purpose: the token layer is part of the point
+- [Gija](https://github.com/IgnasA/gija), my own design system, for the
+  components; `app/globals.css` maps this site's `@property`-typed tokens onto
+  Gija's, so a re-brand recolors every component
+- Gija isn't on npm: the built package sits in `vendor/`. To update it, run
+  `npm run package` in the Gija repo, copy the new `.tgz` here and
+  `npm install ./vendor/<file>`
 - Deployed on Vercel at [ausiejus.lt](https://ausiejus.lt)
 
 ## Development

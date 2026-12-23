@@ -2,10 +2,12 @@
 
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { Button, Text } from '@gija/ui';
 import { deriveBrand, type Derived } from '../lib/derive';
 
 /* The signature moment: each click swaps the design-token layer into a fake
-   partner brand. Colors only — the name's typeface is identity and never
+   partner brand, and every Gija component on the page follows, because
+   globals.css maps these four onto Gija's semantic tokens. Colors only — the name's typeface is identity and never
    re-brands. The contour field reads the interpolating --accent live.
    The color well goes one further: the visitor seeds a brand of their own
    and the page derives a full AA-checked token set from it. */
@@ -98,14 +100,18 @@ export default function Rebrand() {
 
   return (
     <>
-      <p className="meta" data-tokens="--muted">
+      <Text
+        tone="secondary"
+        className="meta"
+        data-tokens="--gija-color-text-secondary"
+      >
         Vilnius
         <LocalTime /> · currently at Equals
         <span className="rebrand">
           {' · '}
-          <button type="button" onClick={cycle}>
+          <Button variant="inline" onClick={cycle}>
             ◐ re-brand this page
-          </button>
+          </Button>
           {' · '}
           <label className="own">
             or yours:{' '}
@@ -117,10 +123,15 @@ export default function Rebrand() {
             />
           </label>
         </span>
-      </p>
-      <p className="token-readout" aria-live="polite">
+      </Text>
+      <Text
+        variant="code"
+        tone="secondary"
+        className="token-readout"
+        aria-live="polite"
+      >
         {readout}
-      </p>
+      </Text>
     </>
   );
 }

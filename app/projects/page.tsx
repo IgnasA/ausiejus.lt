@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Badge, Figure, Link, Stack, Text } from '@gija/ui';
 import Footer from '../components/Footer';
+import PageHead from '../components/PageHead';
 
 export const metadata: Metadata = {
   title: 'Projects — Ignas Ausiejus',
   description:
-    'Selected work by Ignas Ausiejus: design-system and fintech work at Equals, Railsr, Rocket Software and Zenitech, and personal builds (Skipday, Gija, Trailhead, Statement X-Ray, Buvau, Reels & Shorts Blocker, Snapback, Cockpit).',
+    'Things Ignas Ausiejus designs, builds and runs: Skipday, Gija, Trailhead, Statement X-Ray, Buvau, Reels & Shorts Blocker, Snapback and Cockpit.',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Projects — Ignas Ausiejus',
     description:
-      'Selected work and personal builds: design systems, white-label fintech, and small tools.',
+      'Apps, tools and a design system, designed, built and run by Ignas Ausiejus.',
     url: '/projects',
     siteName: 'Ignas Ausiejus',
     type: 'website',
@@ -18,26 +19,16 @@ export const metadata: Metadata = {
   },
 };
 
-type Shot = { src: string; width: number; height: number; alt: string };
-
 type Build = {
   /** Anchor the home page links to. */
   id?: string;
   name: string;
   site?: string;
   source?: string;
-  /** Live builds get a filled dot, everything else a hollow one. */
-  live: boolean;
-  status: string;
+  /** What a visitor can do with it today; unreleased builds have none. */
+  status?: string[];
   body: React.ReactNode;
-  shot?: Shot;
-  stack: string;
-};
-
-type Role = {
-  title: string;
-  years: string;
-  body: React.ReactNode;
+  shot?: { src: string; width: number; height: number; alt: string };
   stack: string;
 };
 
@@ -46,8 +37,7 @@ const builds: Build[] = [
     id: 'skipday',
     name: 'Skipday',
     site: 'https://skipday.ausiejus.lt',
-    live: true,
-    status: 'Live · in marketplace review',
+    status: ['Live', 'In marketplace review'],
     body: (
       <>
         monday.com lets deadlines land on Saturdays and public holidays.
@@ -69,8 +59,7 @@ const builds: Build[] = [
     id: 'gija',
     name: 'Gija',
     source: 'https://github.com/IgnasA/gija',
-    live: false,
-    status: 'Open source',
+    status: ['Open source'],
     body: (
       <>
         A design system for a second-hand fashion marketplace, built for AI
@@ -78,7 +67,7 @@ const builds: Build[] = [
         well. An MCP server serves docs generated from the component types and
         checks agents&rsquo; code; an eval harness scores the screens they
         build: 0% passing with no docs, 95&ndash;100% with them. Measured
-        results are in the README.
+        results are in the README, and this site is built with it.
       </>
     ),
     shot: {
@@ -93,8 +82,7 @@ const builds: Build[] = [
     name: 'Trailhead',
     site: 'https://trailhead.ausiejus.lt',
     source: 'https://github.com/IgnasA/trailhead',
-    live: true,
-    status: 'Live',
+    status: ['Live'],
     body: (
       <>
         My flight history, rebuilt from my inbox. I built the whole thing: a
@@ -108,8 +96,7 @@ const builds: Build[] = [
     name: 'Statement X-Ray',
     site: 'https://xray.ausiejus.lt',
     source: 'https://github.com/IgnasA/statement-xray',
-    live: true,
-    status: 'Live',
+    status: ['Live'],
     body: (
       <>
         Etsy hands sellers their monthly statements as CSV files, not
@@ -126,8 +113,7 @@ const builds: Build[] = [
     name: 'Buvau',
     site: 'https://buvau.ausiejus.lt',
     source: 'https://github.com/IgnasA/buvau',
-    live: true,
-    status: 'Live',
+    status: ['Live'],
     body: (
       <>
         A hand-drawn world map that is actually generated: real Natural Earth
@@ -141,8 +127,7 @@ const builds: Build[] = [
   {
     name: 'Reels & Shorts Blocker',
     source: 'https://github.com/IgnasA/reels-shorts-blocker',
-    live: false,
-    status: 'In Chrome Web Store review',
+    status: ['In Chrome Web Store review'],
     body: (
       <>
         A Chrome extension that takes Shorts out of YouTube and Reels out of
@@ -155,8 +140,6 @@ const builds: Build[] = [
   },
   {
     name: 'Snapback',
-    live: false,
-    status: 'In progress',
     body: (
       <>
         Webflow&rsquo;s CMS has no undo: one bad edit and client content is
@@ -169,8 +152,6 @@ const builds: Build[] = [
   },
   {
     name: 'Cockpit',
-    live: false,
-    status: 'In progress · source opens at launch',
     body: (
       <>
         A private cockpit for running well-known spot trading strategies as
@@ -183,137 +164,75 @@ const builds: Build[] = [
   },
 ];
 
-const roles: Role[] = [
-  {
-    title: 'Fintech platforms, Railsr → Equals',
-    years: '2021–now',
-    body: (
-      <>
-        Embedded finance, before and after a merger. At Railsr I built and
-        maintained the customer-facing self-service application business
-        customers used to operate regulated card programmes, plus an internal
-        financial-data tool; at Equals I build and maintain components across
-        the two design systems &mdash; shipped white-label by partner banks
-        and fintechs.
-      </>
-    ),
-    stack: 'TypeScript · React · Redux · Node.js · MongoDB · design tokens across two codebases',
-  },
-  {
-    title: 'Zowe monitoring plugin, Rocket Software',
-    years: '2020–2021',
-    body: (
-      <>
-        I rewrote a monitoring application plugin for Zowe, the open-source
-        framework for IBM z/OS, working against mainframe systems and their
-        operational constraints &mdash; and contributed to IBM&rsquo;s Carbon
-        Design System along the way.
-      </>
-    ),
-    stack: 'TypeScript · React · Zowe · IBM z/OS · Carbon Design System',
-  },
-  {
-    title: 'Client platforms, Zenitech',
-    years: '2018–2020',
-    body: (
-      <>
-        Embedded with enterprise clients to scope and deliver bespoke systems
-        end to end: a student assessment platform for the University of
-        Cambridge, a search platform for Kobalt Music over a large catalogue
-        of rights data, and a cross-platform mobile app for receipt storage
-        and warranty tracking.
-      </>
-    ),
-    stack: 'TypeScript · React · Node.js · React Native',
-  },
-];
-
 export default function Projects() {
   return (
-    <main data-tokens="--bg --measure --size-body">
-      <header className="crumb">
-        <Link href="/">
-          <span aria-hidden="true">← </span>Ignas Ausiejus
-        </Link>
-      </header>
+    <main>
+      <PageHead
+        title="Projects"
+        lede="Things I design, build and run myself, outside my day job."
+      />
 
-      <header className="page-head">
-        <h1 data-tokens="--size-display">Projects</h1>
-        <p className="lede" data-tokens="--muted">
-          The product work I&rsquo;ve shipped for fintech and enterprise teams,
-          and things I design, build and run myself.
-        </p>
-      </header>
-
-      <section aria-labelledby="work">
-        <h2 id="work" className="label" data-tokens="--muted --size-label">
-          Work
-        </h2>
-        <ol className="exhibits">
-          {roles.map((r) => (
-            <li key={r.title}>
-              <h3>
-                <span className="exhibit-title">{r.title}</span>
-              </h3>
-              <p className="status">{r.years}</p>
-              <p data-tokens="--muted">{r.body}</p>
-              <p className="stack">{r.stack}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="builds">
-        <h2 id="builds" className="label" data-tokens="--muted --size-label">
-          Personal builds
-        </h2>
-        <ol className="exhibits">
-          {builds.map((b) => (
-            <li key={b.name} id={b.id}>
-              <h3>
+      <Stack as="ol" divided gap={6} className="exhibits">
+        {builds.map((b) => (
+          <li key={b.name} id={b.id}>
+            <Stack gap={3}>
+              <Text as="h2" variant="title">
                 {b.site ? (
-                  <a href={b.site} className="exhibit-title">
+                  <Link href={b.site} tone="primary" external>
                     {b.name}
-                    <span className="arrow" aria-hidden="true"> ↗</span>
-                  </a>
+                  </Link>
                 ) : (
-                  <span className="exhibit-title">{b.name}</span>
+                  b.name
                 )}
-              </h3>
-              <p className="status" data-live={b.live}>
-                {b.status}
-              </p>
-              <p data-tokens="--muted">{b.body}</p>
-              {b.shot && (
-                <img
-                  className="shot"
-                  src={b.shot.src}
-                  width={b.shot.width}
-                  height={b.shot.height}
-                  alt={b.shot.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
+              </Text>
+              {b.status && (
+                <Stack direction="row" gap={2} wrap>
+                  {b.status.map((s) => (
+                    <Badge key={s} tone={s === 'Live' ? 'success' : 'neutral'}>
+                      {s}
+                    </Badge>
+                  ))}
+                </Stack>
               )}
+              <Text
+                tone="secondary"
+                className="prose"
+                data-tokens="--gija-color-text-secondary"
+              >
+                {b.body}
+              </Text>
+              {b.shot && <Figure {...b.shot} />}
               {(b.site || b.source) && (
-                <p className="links">
-                  {b.site && (
-                    <a href={b.site} aria-label={`Visit ${b.name}`}>
-                      Visit
-                    </a>
-                  )}
-                  {b.source && (
-                    <a href={b.source} aria-label={`Source code for ${b.name}`}>
-                      Source
-                    </a>
-                  )}
-                </p>
+                <Text as="span" className="links">
+                  <Stack as="span" direction="row" gap={4}>
+                    {b.site && (
+                      <Link
+                        href={b.site}
+                        external
+                        aria-label={`Visit ${b.name}`}
+                      >
+                        Visit
+                      </Link>
+                    )}
+                    {b.source && (
+                      <Link
+                        href={b.source}
+                        external
+                        aria-label={`Source code for ${b.name}`}
+                      >
+                        Source
+                      </Link>
+                    )}
+                  </Stack>
+                </Text>
               )}
-              <p className="stack">{b.stack}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+              <Text variant="code" tone="secondary">
+                {b.stack}
+              </Text>
+            </Stack>
+          </li>
+        ))}
+      </Stack>
 
       <Footer />
     </main>

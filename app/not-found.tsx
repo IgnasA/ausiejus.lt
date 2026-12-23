@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import NextLink from 'next/link';
+import { Link, Stack, Text } from '@gija/ui';
 import Footer from './components/Footer';
 
 export const metadata: Metadata = {
@@ -9,19 +10,23 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="home" data-tokens="--bg --measure --size-body">
-      <header className="page-head">
-        <h1 data-tokens="--ink --size-display">Page not found</h1>
-        <p className="lede" data-tokens="--muted">
+    <main className="home">
+      <Stack as="header" gap={4}>
+        <Text as="h1" variant="heading">
+          Page not found
+        </Text>
+        <Text variant="body-lg" tone="secondary" className="lede">
           There&rsquo;s nothing at this address. It may have moved, or the link
           may be mistyped.
-        </p>
-      </header>
+        </Text>
+      </Stack>
 
-      <nav className="work-link" aria-label="Site">
-        <Link className="door" href="/">
-          <span aria-hidden="true">← </span>Home
-        </Link>
+      <nav className="door" aria-label="Site">
+        <Text className="label">
+          <Link as={NextLink} href="/">
+            <span aria-hidden="true">← </span>Home
+          </Link>
+        </Text>
       </nav>
 
       <Footer />
